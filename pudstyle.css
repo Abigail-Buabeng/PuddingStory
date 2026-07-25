@@ -7,8 +7,13 @@
 body {
     min-height: 100vh;
     background-color: #9eafc4;
-    font-family: "Courier New", Courier, monospace;
     color: #222;
+    font-family: "Courier New", Courier, monospace;
+}
+
+button,
+input {
+    font: inherit;
 }
 
 .page {
@@ -23,36 +28,10 @@ body {
 }
 
 .topSection {
-    display: grid;
-    grid-template-columns: 110px 1fr;
+    display: flex;
+    justify-content: center;
     align-items: center;
-    column-gap: 35px;
-    margin-bottom: 20px;
-}
-
-.profileCard {
-    width: 100px;
-    padding: 8px;
-    background-color: #d8fff1;
-    border: 3px solid #283433;
-    border-radius: 17px;
-    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
-}
-
-.profileCard img {
-    display: block;
-    width: 100%;
-    height: 70px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-.profileCard p {
-    margin-top: 5px;
-    text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.9rem;
-    font-weight: bold;
+    margin-bottom: 75px;
 }
 
 .mainTitle {
@@ -63,7 +42,7 @@ body {
     line-height: 1;
     letter-spacing: -4px;
     white-space: nowrap;
-    text-align: left;
+    text-align: center;
     text-shadow:
         -2px -2px 0 #4d3035,
         2px -2px 0 #4d3035,
@@ -72,14 +51,51 @@ body {
         0 6px 0 rgba(52, 40, 45, 0.35);
 }
 
+.contentRow {
+    display: grid;
+    grid-template-columns: minmax(0, 650px) 260px;
+    gap: 30px;
+    align-items: start;
+}
+
 .storyCard {
-    margin-left: 25px;
+    width: 100%;
+}
+
+.profileCard {
+    position: relative;
+    z-index: 2;
+    width: 105px;
+    padding: 8px;
+    margin-top: -48px;
+    margin-left: -28px;
+    margin-bottom: -62px;
+    background-color: #d8fff1;
+    border: 3px solid #283433;
+    border-radius: 17px;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.profileCard img {
+    display: block;
+    width: 100%;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.profileCard p {
+    margin-top: 5px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.8rem;
+    font-weight: bold;
 }
 
 .storyText {
-    width: 650px;
+    width: 100%;
     min-height: 420px;
-    padding: 45px 32px;
+    padding: 78px 32px 40px;
     background-color: #ccfff0;
     border: 3px solid #344140;
     border-radius: 18px;
@@ -98,11 +114,10 @@ body {
 
 .musicPlayer {
     display: grid;
-    grid-template-columns: 100px 1fr;
+    grid-template-columns: 100px minmax(0, 1fr);
     gap: 15px;
-    width: 220px;
-    margin-left: 700px;
-    margin-top: -385px;
+    width: 260px;
+    margin-top: 35px;
     padding: 14px;
     background-color: #f5ff23;
     border: 3px solid #38403c;
@@ -130,6 +145,7 @@ body {
     height: 47px;
     display: grid;
     place-items: center;
+    padding: 0;
     border: 4px solid white;
     border-radius: 50%;
     background-color: rgba(0, 0, 0, 0.5);
@@ -140,23 +156,25 @@ body {
 }
 
 .songDetails {
+    min-width: 0;
     padding-top: 4px;
 }
 
 .songDetails h2 {
+    margin-bottom: 7px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 1rem;
-    margin-bottom: 7px;
 }
 
 .songDetails p {
+    margin-bottom: 10px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 0.85rem;
-    margin-bottom: 10px;
 }
 
 .songDetails input {
     width: 100%;
+    cursor: pointer;
 }
 
 .timeContainer {
@@ -168,4 +186,154 @@ body {
 
 audio {
     display: none;
+}
+
+@media (max-width: 900px) {
+    .contentRow {
+        grid-template-columns: minmax(0, 1fr) 240px;
+        gap: 20px;
+    }
+
+    .musicPlayer {
+        width: 240px;
+        grid-template-columns: 90px minmax(0, 1fr);
+    }
+
+    .coverContainer img {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+@media (max-width: 700px) {
+    .page {
+        padding: 25px 15px;
+    }
+
+    .topSection {
+        margin-bottom: 65px;
+    }
+
+    .mainTitle {
+        font-size: clamp(2rem, 10vw, 4rem);
+        letter-spacing: -2px;
+    }
+
+    .contentRow {
+        grid-template-columns: minmax(0, 1fr) 180px;
+        gap: 14px;
+    }
+
+    .profileCard {
+        width: 92px;
+        margin-top: -40px;
+        margin-left: -5px;
+        margin-bottom: -53px;
+    }
+
+    .profileCard img {
+        height: 62px;
+    }
+
+    .profileCard p {
+        font-size: 0.72rem;
+    }
+
+    .storyText {
+        min-height: auto;
+        padding: 68px 23px 30px;
+    }
+
+    .storyText p {
+        font-size: 0.86rem;
+        line-height: 1.5;
+    }
+
+    .musicPlayer {
+        width: 180px;
+        grid-template-columns: 70px minmax(0, 1fr);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .coverContainer img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .playButton {
+        width: 36px;
+        height: 36px;
+        border-width: 3px;
+        font-size: 0.9rem;
+    }
+
+    .songDetails h2 {
+        font-size: 0.85rem;
+    }
+
+    .songDetails p {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .contentRow {
+        grid-template-columns: minmax(0, 1fr) 145px;
+        gap: 10px;
+    }
+
+    .mainTitle {
+        font-size: 1.9rem;
+        letter-spacing: -1px;
+    }
+
+    .profileCard {
+        width: 84px;
+        margin-top: -35px;
+        margin-left: 4px;
+        margin-bottom: -48px;
+    }
+
+    .profileCard img {
+        height: 55px;
+    }
+
+    .storyText {
+        padding: 62px 16px 25px;
+    }
+
+    .storyText p {
+        font-size: 0.76rem;
+    }
+
+    .musicPlayer {
+        width: 145px;
+        grid-template-columns: 55px minmax(0, 1fr);
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .coverContainer img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .playButton {
+        width: 31px;
+        height: 31px;
+        font-size: 0.75rem;
+    }
+
+    .songDetails h2 {
+        font-size: 0.72rem;
+    }
+
+    .songDetails p {
+        font-size: 0.62rem;
+    }
+
+    .timeContainer {
+        font-size: 0.5rem;
+    }
 }
