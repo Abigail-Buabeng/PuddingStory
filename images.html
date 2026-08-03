@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>K-Pop Generations</title>
+
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+
+    <main class="page">
+
+        <section class="previousStory">
+            <p>
+                If we just watched it one more time, we’d finally
+                get the moves right.
+            </p>
+        </section>
+
+        <section class="generationTree">
+
+            <div class="topStem"></div>
+
+            <div class="topBranches">
+                <span class="topLeftLine"></span>
+                <span class="topCentreLine"></span>
+                <span class="topRightLine"></span>
+            </div>
+
+            <div class="imageGallery">
+
+                <article class="imageCard leftImage">
+                    <img
+                        src="album.jpg"
+                        alt="K-pop album artwork"
+                    >
+                </article>
+
+                <article class="imageCard centreImage">
+                    <img
+                        src="images forehead .jpg"
+                        alt="K-pop singer"
+                    >
+                </article>
+
+                <article class="imageCard rightImage">
+                    <img
+                        src="images (1).jpg"
+                        alt="BoA No. 1 album artwork"
+                    >
+                </article>
+
+            </div>
+
+            <div class="bottomBranches">
+                <span class="bottomLeftLine"></span>
+                <span class="bottomCentreLine"></span>
+                <span class="bottomRightLine"></span>
+            </div>
+
+        </section>
+
+        <div class="storyConnector"></div>
+
+        <section class="firstSection">
+
+            <section class="musicCard">
+
+                <div class="coverContainer">
+
+                    <img
+                        src="boys.jpg"
+                        alt="Seo Taiji and Boys album cover"
+                    >
+
+                    <button
+                        id="playButton"
+                        class="playButton"
+                        type="button"
+                        aria-label="Play song"
+                    >
+                        ▶
+                    </button>
+
+                </div>
+
+                <div class="songDetails">
+
+                    <h2>Seo Taiji &amp; Boys</h2>
+
+                    <p>“난 알아요 (I Know)”</p>
+
+                    <input
+                        id="progressBar"
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="0"
+                        aria-label="Song progress"
+                    >
+
+                    <div class="timeContainer">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+
+                </div>
+
+                <audio id="audioPlayer">
+                    <source
+                        src="Audio 2.mp3"
+                        type="audio/mpeg"
+                    >
+                </audio>
+
+            </section>
+
+            <article class="storyCard firstStory">
+
+                <div class="profileCard">
+                    <img src="minj.jpg" alt="Minji">
+                    <p>MINJI</p>
+                </div>
+
+                <div class="storyText">
+
+                    <p>
+                        Modern K-pop is often traced back to the 1990s,
+                        when Seo Taiji and Boys, regulars at Moon Night,
+                        a club frequented by Black American GIs in Seoul,
+                        learned and brought hip hop and New Jack Swing to
+                        Korean audiences. Their sound shook the music scene
+                        and sparked a cultural shift.
+                    </p>
+
+                    <p>
+                        As the country recovered from years of political
+                        and financial crisis, the Korean government began
+                        to see pop culture, including music, television and
+                        film, as a strategic export and form of soft power.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <div class="middleConnector"></div>
+
+        <article class="storyCard secondStory">
+
+            <div class="nameBadge">MINJI</div>
+
+            <div class="storyText">
+
+                <p>
+                    Of course, we didn’t know any of that at the time.
+                    We didn’t call it “K-Pop”; it was just our everyday
+                    life. Before immigrating to Detroit, my parents burnt
+                    CDs with their favourite Korean songs to bring along.
+                </p>
+
+                <p>
+                    We would try to sing and rap along to Seo Taiji’s
+                    “난 알아요 (I Know)” in the car, finding comfort in
+                    Korean words and music even while living far away
+                    from home.
+                </p>
+
+            </div>
+
+        </article>
+
+        <div class="euniceConnector"></div>
+
+        <article class="euniceStory">
+
+            <div class="euniceBadge">EUNICE</div>
+
+            <div class="euniceText">
+
+                <p>
+                    Then there were the Korean church parties—huge potluck
+                    gatherings where someone always brought homemade bulgogi
+                    or japchae. After dinner, the adults would haul out a bulky,
+                    personal karaoke machine that someone had lugged all the
+                    way from Korea, and the room would fill with ballads from
+                    the eighties and nineties.
+                </p>
+
+                <p>
+                    Our childhood drummed to this steady beat until 2006, when
+                    Minji’s family left for California and I moved to Korea the
+                    following year.
+                </p>
+
+            </div>
+
+        </article>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
